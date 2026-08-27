@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla Dinámica ODS</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+            --border-color: #cbd5e1;
+            --header-bg: #0f172a;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .header {
+            background-color: var(--header-bg);
+            color: #ffffff;
+            padding: 24px;
+            border-radius: 8px 8px 0 0;
+            border-bottom: 4px solid #2563eb;
+        }
+
+        .header h1 { margin: 0 0 6px 0; font-size: 1.5rem; }
+        .header p { margin: 0; font-size: 0.9rem; color: #94a3b8; }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+
+        .card-title { font-size: 0.75rem; text-transform: uppercase; color: #64748b; font-weight: bold; }
+        .card-val { font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-top: 4px; }
+
+        .controls {
+            background-color: #ffffff;
+            padding: 16px 24px;
+            border: 1px solid var(--border-color);
+            border-bottom: none;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box, .filter-box {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .search-box { flex: 1; min-width: 200px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 0 0 8px 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: #1e293b;
+            color: #ffffff;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            text-align: left;
+            padding: 12px;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        tr:hover { background-color: #f1f5f9; }
+
+        .badge {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .badge-personas { background-color: #fee2e2; color: #991b1b; }
+        .badge-planeta { background-color: #dcfce7; color: #166534; }
+        .badge-prosperidad { background-color: #fef3c7; color: #92400e; }
+        .badge-paz { background-color: #e0e7ff; color: #3730a3; }
+        .badge-alianzas { background-color: #f3e8ff; color: #6b21a8; }
+
+        .ods-num {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            line-height: 24px;
+            border-radius: 50%;
+            color: #fff;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            margin-right: 8px;
+        }
+
+        .c-1 { background-color: #e5243b; } .c-2 { background-color: #dda63a; }
+        .c-3 { background-color: #4c9f38; } .c-4 { background-color: #c5192d; }
+        .c-5 { background-color: #ff3a21; } .c-6 { background-color: #26bde2; }
+        .c-7 { background-color: #fcc30b; color: #000; } .c-8 { background-color: #a21942; }
+        .c-9 { background-color: #fd6925; } .c-10 { background-color: #dd1367; }
+        .c-11 { background-color: #fd9d24; } .c-12 { background-color: #bf8b2e; }
+        .c-13 { background-color: #3f7e44; } .c-14 { background-color: #0a97d9; }
+        .c-15 { background-color: #56c02b; } .c-16 { background-color: #00689d; }
+        .c-17 { background-color: #19486a; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Objetivos de Desarrollo Sostenible (ODS)</h1>
+        <p>Agenda 2030 para el Desarrollo Sostenible – Organización de las Naciones Unidas</p>
+    </div>
+
+    <div class="summary-grid">
+        <div class="card"><div class="card-title">Total Objetivos</div><div class="card-val">17 ODS</div></div>
+        <div class="card"><div class="card-title">Metas Globales</div><div class="card-val">169 Metas</div></div>
+        <div class="card"><div class="card-title">Ejes (5 'P')</div><div class="card-val">Personas, Planeta...</div></div>
+        <div class="card"><div class="card-title">Horizonte</div><div class="card-val">2015 - 2030</div></div>
+    </div>
+
+    <div class="controls">
+        <input type="text" id="searchInput" class="search-box" placeholder="Buscar por palabra clave u objetivo..." onkeyup="filterTable()">
+        <select id="pilarFilter" class="filter-box" onchange="filterTable()">
+            <option value="TODOS">Todos los ejes</option>
+            <option value="Personas">Personas</option>
+            <option value="Planeta">Planeta</option>
+            <option value="Prosperidad">Prosperidad</option>
+            <option value="Paz">Paz</option>
+            <option value="Alianzas">Alianzas</option>
+        </select>
+    </div>
+
+    <table id="odsTable">
+        <thead>
+            <tr>
+                <th style="width: 8%;">N°</th>
+                <th style="width: 25%;">Objetivo</th>
+                <th style="width: 15%;">Eje / Pilar</th>
+                <th>Contenido y Alcance</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td><span class="ods-num c-1">1</span></td><td><b>Fin de la pobreza</b></td><td><span class="badge badge-personas">Personas</span></td><td>Poner fin a la pobreza en todas sus formas en todo el mundo, garantizando acceso a recursos y protección social.</td></tr>
+            <tr><td><span class="ods-num c-2">2</span></td><td><b>Hambre cero</b></td><td><span class="badge badge-personas">Personas</span></td><td>Poner fin al hambre, lograr la seguridad alimentaria, mejorar la nutrición y promover la agricultura sostenible.</td></tr>
+            <tr><td><span class="ods-num c-3">3</span></td><td><b>Salud y bienestar</b></td><td><span class="badge badge-personas">Personas</span></td><td>Garantizar una vida sana y promover el bienestar para todas las personas en todas las edades.</td></tr>
+            <tr><td><span class="ods-num c-4">4</span></td><td><b>Educación de calidad</b></td><td><span class="badge badge-personas">Personas</span></td><td>Garantizar una educación inclusiva, equitativa y de calidad, promoviendo aprendizaje permanente.</td></tr>
+            <tr><td><span class="ods-num c-5">5</span></td><td><b>Igualdad de género</b></td><td><span class="badge badge-personas">Personas</span></td><td>Lograr la igualdad de género y empoderar a todas las mujeres y niñas eliminando la discriminación.</td></tr>
+            <tr><td><span class="ods-num c-6">6</span></td><td><b>Agua limpia y saneamiento</b></td><td><span class="badge badge-planeta">Planeta</span></td><td>Garantizar la disponibilidad de agua, su gestión sostenible y el saneamiento básico para todos.</td></tr>
+            <tr><td><span class="ods-num c-7">7</span></td><td><b>Energía asequible y no contaminante</b></td><td><span class="badge badge-prosperidad">Prosperidad</span></td><td>Asegurar el acceso a fuentes de energía asequibles, fiables, sostenibles y modernas.</td></tr>
+            <tr><td><span class="ods-num c-8">8</span></td><td><b>Trabajo decente y crecimiento</b></td><td><span class="badge badge-prosperidad">Prosperidad</span></td><td>Promover el crecimiento económico inclusivo, el empleo pleno y productivo y el trabajo digno.</td></tr>
+            <tr><td><span class="ods-num c-9">9</span></td><td><b>Industria, innovación e infraestructura</b></td><td><span class="badge badge-prosperidad">Prosperidad</span></td><td>Desarrollar infraestructuras resilientes, industrialización inclusiva y fomentar la innovación.</td></tr>
+            <tr><td><span class="ods-num c-10">10</span></td><td><b>Reducción de las desigualdades</b></td><td><span class="badge badge-prosperidad">Prosperidad</span></td><td>Reducir la disparidad de ingresos y oportunidades dentro de los países y entre ellos.</td></tr>
+            <tr><td><span class="ods-num c-11">11</span></td><td><b>Ciudades y comunidades sostenibles</b></td><td><span class="badge badge-prosperidad">Prosperidad</span></td><td>Lograr que las ciudades sean inclusivas, seguras, resilientes y sostenibles.</td></tr>
+            <tr><td><span class="ods-num c-12">12</span></td><td><b>Producción y consumo responsables</b></td><td><span class="badge badge-planeta">Planeta</span></td><td>Garantizar modelos de consumo y producción sostenibles, reduciendo el desperdicio.</td></tr>
+            <tr><td><span class="ods-num c-13">13</span></td><td><b>Acción por el clima</b></td><td><span class="badge badge-planeta">Planeta</span></td><td>Adoptar medidas urgentes para combatir el cambio climático y sus efectos.</td></tr>
+            <tr><td><span class="ods-num c-14">14</span></td><td><b>Vida submarina</b></td><td><span class="badge badge-planeta">Planeta</span></td><td>Conservar y utilizar sosteniblemente los océanos, mares y recursos marinos.</td></tr>
+            <tr><td><span class="ods-num c-15">15</span></td><td><b>Vida de ecosistemas terrestres</b></td><td><span class="badge badge-planeta">Planeta</span></td><td>Proteger, restaurar y promover el uso sostenible de ecosistemas terrestres y bosques.</td></tr>
+            <tr><td><span class="ods-num c-16">16</span></td><td><b>Paz, justicia e instituciones sólidas</b></td><td><span class="badge badge-paz">Paz</span></td><td>Promover sociedades pacíficas, facilitar acceso a la justicia y crear instituciones eficaces.</td></tr>
+            <tr><td><span class="ods-num c-17">17</span></td><td><b>Alianzas para lograr los objetivos</b></td><td><span class="badge badge-alianzas">Alianzas</span></td><td>Fortalecer la Alianza Mundial para el Desarrollo Sostenible y la cooperación internacional.</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+function filterTable() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let filter = document.getElementById("pilarFilter").value;
+    let tr = document.getElementById("odsTable").getElementsByTagName("tr");
+
+    for (let i = 1; i < tr.length; i++) {
+        let tdTitle = tr[i].getElementsByTagName("td")[1];
+        let tdPilar = tr[i].getElementsByTagName("td")[2];
+        let tdDesc = tr[i].getElementsByTagName("td")[3];
+        
+        if (tdTitle && tdPilar && tdDesc) {
+            let titleText = tdTitle.textContent || tdTitle.innerText;
+            let pilarText = tdPilar.textContent || tdPilar.innerText;
+            let descText = tdDesc.textContent || tdDesc.innerText;
+            
+            let matchesSearch = titleText.toLowerCase().indexOf(input) > -1 || descText.toLowerCase().indexOf(input) > -1;
+            let matchesPilar = (filter === "TODOS") || (pilarText.trim() === filter);
+            
+            if (matchesSearch && matchesPilar) {
+                tr[i].style.display = "";
+            } else {
+                tr[i].style.display = "none";
+            }
+        }
+    }
+}
+</script>
+
+</body>
+</html>
